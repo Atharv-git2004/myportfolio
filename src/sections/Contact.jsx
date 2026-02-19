@@ -7,11 +7,11 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Render-ൽ നിന്നുള്ള നിന്റെ പുതിയ ബാക്കെൻഡ് URL
+
     const BACKEND_URL = "https://myportfolio-backend-hbx3.onrender.com/api/contact";
 
     const formData = {
-      name: e.target.elements[0].value, // കൂടുതൽ വ്യക്തതയ്ക്കായി elements ഉപയോഗിച്ചു
+      name: e.target.elements[0].value, 
       email: e.target.elements[1].value,
       message: e.target.elements[2].value,
     };
@@ -36,7 +36,6 @@ const Contact = () => {
       }
     } catch (error) {
       console.error("Fetch Error:", error);
-      // മെസേജ് കൂടുതൽ കൃത്യമാക്കി
       alert("❌ Connection Failed: The server might be 'asleep'. Please wait 30 seconds and try again.");
     } finally {
       setLoading(false);
