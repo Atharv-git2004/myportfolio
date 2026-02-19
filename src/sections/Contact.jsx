@@ -7,14 +7,17 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
+    // Render-ൽ നിന്നുള്ള നിന്റെ പുതിയ ബാക്കെൻഡ് URL
+    const BACKEND_URL = "https://myportfolio-backend-hbx3.onrender.com/api/contact";
+
     const formData = {
-      name: e.target[0].value,
-      email: e.target[1].value,
-      message: e.target[2].value,
+      name: e.target.elements[0].value, // കൂടുതൽ വ്യക്തതയ്ക്കായി elements ഉപയോഗിച്ചു
+      email: e.target.elements[1].value,
+      message: e.target.elements[2].value,
     };
 
     try {
-      const response = await fetch("http://localhost:5000/api/contact", {
+      const response = await fetch(BACKEND_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -27,13 +30,14 @@ const Contact = () => {
 
       if (response.ok && result.success) {
         alert("✅ Success: Message Sent and Saved!");
-        e.target.reset(); 
+        e.target.reset();
       } else {
         alert(`❌ Error: ${result.error || result.message || "Something went wrong"}`);
       }
     } catch (error) {
       console.error("Fetch Error:", error);
-      alert("❌ Connection Failed: Make sure your Backend Server is running on Port 5000!");
+      // മെസേജ് കൂടുതൽ കൃത്യമാക്കി
+      alert("❌ Connection Failed: The server might be 'asleep'. Please wait 30 seconds and try again.");
     } finally {
       setLoading(false);
     }
